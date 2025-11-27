@@ -1,0 +1,52 @@
+<!--pages/history/history.wxml-->
+<view class="container">
+  <!-- 标题栏 -->
+  <view class="header">
+    <text class="title">历史记录</text>
+    <text class="clear-btn" wx:if="{{!isEmpty}}" bindtap="clearHistory">清空</text>
+  </view>
+
+  <!-- 历史列表 -->
+  <view class="history-list">
+    <view 
+      class="history-item card" 
+      wx:for="{{historyList}}" 
+      wx:key="id"
+    >
+      <view class="item-header">
+        <view class="item-title">{{item.title}}</view>
+        <view class="item-delete" catchtap="deleteItem" data-id="{{item.id}}">删除</view>
+      </view>
+      
+      <view class="item-info">
+        <text class="info-platform">{{item.platformName}}</text>
+        <text class="info-time">{{formatTime(item.createTime)}}</text>
+      </view>
+      
+      <view class="item-actions">
+        <button 
+          class="btn-view" 
+          bindtap="viewDetail"
+          data-item="{{item}}"
+        >
+          查看
+        </button>
+        <button 
+          class="btn-download" 
+          bindtap="downloadVideo"
+          data-item="{{item}}"
+        >
+          下载
+        </button>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{isEmpty}}">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无历史记录</text>
+      <text class="empty-hint">处理过的视频会显示在这里</text>
+    </view>
+  </view>
+</view>
+

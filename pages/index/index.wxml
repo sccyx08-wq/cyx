@@ -1,0 +1,72 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 标题区域 -->
+  <view class="header">
+    <text class="title">视频去水印</text>
+    <text class="subtitle">支持抖音、快手等主流平台</text>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="input-section card">
+    <view class="input-label">
+      <text>视频链接</text>
+      <text class="paste-btn" bindtap="pasteUrl">粘贴</text>
+    </view>
+    
+    <textarea 
+      class="url-input" 
+      placeholder="请输入或粘贴视频链接，支持抖音、快手等平台"
+      value="{{videoUrl}}"
+      bindinput="onUrlInput"
+      maxlength="500"
+      auto-height
+      show-confirm-bar="{{false}}"
+    />
+    
+    <view class="input-actions" wx:if="{{videoUrl}}">
+      <text class="clear-btn" bindtap="clearUrl">清空</text>
+      <text class="platform-badge" wx:if="{{platform}}">
+        {{platform === 'douyin' ? '🎵 抖音' : platform === 'kuaishou' ? '⚡ 快手' : '📱 ' + platform}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 支持平台 -->
+  <view class="platforms-section card">
+    <view class="section-title">支持平台</view>
+    <view class="platforms-list">
+      <view class="platform-item" wx:for="{{supportedPlatforms}}" wx:key="name">
+        <text class="platform-icon">{{item.icon}}</text>
+        <text class="platform-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 处理按钮 -->
+  <view class="action-section">
+    <button 
+      class="btn-primary process-btn {{isProcessing ? 'processing' : ''}}" 
+      bindtap="startProcess"
+      disabled="{{isProcessing || !videoUrl}}"
+    >
+      <text wx:if="{{!isProcessing}}">开始处理</text>
+      <text wx:else>处理中...</text>
+    </button>
+    
+    <button class="btn-secondary example-btn" bindtap="showExample">
+      查看示例
+    </button>
+  </view>
+
+  <!-- 使用说明 -->
+  <view class="tips-section card">
+    <view class="tips-title">使用说明</view>
+    <view class="tips-list">
+      <text class="tip-item">1. 复制视频分享链接</text>
+      <text class="tip-item">2. 粘贴到上方输入框</text>
+      <text class="tip-item">3. 点击"开始处理"按钮</text>
+      <text class="tip-item">4. 等待处理完成后下载</text>
+    </view>
+  </view>
+</view>
+

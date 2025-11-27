@@ -1,0 +1,63 @@
+<!--pages/result/result.wxml-->
+<view class="container">
+  <!-- 成功提示 -->
+  <view class="success-header">
+    <text class="success-icon">✓</text>
+    <text class="success-text">处理成功</text>
+  </view>
+
+  <!-- 视频信息 -->
+  <view class="video-info card">
+    <view class="info-title">{{title}}</view>
+    <view class="info-platform" wx:if="{{platformName}}">
+      <text>来源：{{platformName}}</text>
+    </view>
+  </view>
+
+  <!-- 视频预览 -->
+  <view class="video-preview card" wx:if="{{videoUrl}}">
+    <video 
+      class="video-player"
+      src="{{videoUrl}}"
+      controls
+      show-center-play-btn="{{true}}"
+      enable-play-gesture="{{true}}"
+      poster=""
+    />
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions">
+    <button 
+      class="btn-primary download-btn {{isDownloading ? 'downloading' : ''}}"
+      bindtap="downloadVideo"
+      disabled="{{isDownloading}}"
+    >
+      <text wx:if="{{!isDownloading}}">保存到相册</text>
+      <text wx:else>下载中...</text>
+    </button>
+    
+    <button class="btn-secondary preview-btn" bindtap="previewVideo">
+      预览视频
+    </button>
+    
+    <button class="btn-secondary copy-btn" bindtap="copyLink">
+      复制链接
+    </button>
+    
+    <button class="btn-secondary back-btn" bindtap="goBack">
+      重新处理
+    </button>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="tips card">
+    <view class="tips-title">温馨提示</view>
+    <view class="tips-content">
+      <text>• 视频已去除水印，可直接保存使用</text>
+      <text>• 下载的视频会保存到手机相册</text>
+      <text>• 请遵守相关平台的使用规范</text>
+    </view>
+  </view>
+</view>
+
